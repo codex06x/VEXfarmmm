@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VEX FARM | PRO PLUS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@400;700;900&display=swap');
+        
+        body { 
+            background: radial-gradient(circle at top right, #1e1b4b, #020617);
+            color: #f1f5f9; 
+            font-family: 'Inter', sans-serif; 
+            min-height: 100vh;
+        }
+
+        .vex-header { font-family: 'Orbitron', sans-serif; letter-spacing: -1px; }
+        .motto { font-size: 10px; color: #94a3b8; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* Navigasyon */
+        .nav-bar { 
+            height: 95px; background: rgba(15, 23, 42, 0.9); 
+            border-top: 1px solid rgba(59, 130, 246, 0.2); 
+            position: fixed; bottom: 0; width: 100%; display: flex; z-index: 100;
+        }
+
+        .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; transition: 0.3s; }
+        .nav-item.active { color: #3b82f6; text-shadow: 0 0 10px rgba(59, 130, 246, 0.3); }
+        .nav-item i { font-size: 28px; }
+        .nav-item span { font-size: 11px; font-weight: 800; text-transform: uppercase; margin-top: 4px; }
+
+        /* Kart ve Buton Tasarımları */
+        .farm-card-boro { border-left: 6px solid #3b82f6; }
+        .farm-card-bifrost { border-left: 6px solid #a855f7; }
+
+        .btn-action {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.2s;
+        }
+        .btn-action:active { transform: scale(0.95); }
+
+        .type-badge {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .nick-tag { 
+            background: #1e293b; border: 1px solid #334155; 
+            padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; 
+            display: flex; align-items: center; gap: 8px; cursor: pointer;
+        }
+        .nick-tag.active { background: #2563eb; border-color: #60a5fa; color: white; box-shadow: 0 0 15px rgba(37, 99, 235, 0.3); }
+
+        /* Geçiş Animasyonu */
+        .view-anim { animation: fadeInUp 0.4s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="pb-32">
+
+    <header class="p-8 text-center animate__animated animate__fadeInDown">
+        <h1 class="text-3xl vex-header text-blue-500 uppercase">VEX<span class="text-white">FARM</span></h1>
+        <p class="motto mt-1 text-blue-300">Bir gün en iyisi biz olacağız</p>
+    </header>
+
+    <main class="px-5 max-w-xl mx-auto">
+        
+        <div id="view-home" class="view view-anim space-y-6">
+            <div class="glass p-10 text-center relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl"></div>
+                <p class="text-slate-400 font-bold uppercase text-[10px] mb-2 tracking-widest">Kasa Toplam Kazanç</p>
+                <h2 id="total-earnings" class="text-6xl font-black text-white italic tracking-tighter">0<span class="text-blue-500 text-3xl ml-1">M</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-4">
+                <button onclick="nav('boro')" class="glass p-6 flex items-center justify-between hover:bg-slate-800/40 transition-all active:scale-95 border-r-4 border-blue-500">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-14 h-14 bg-blue-600/20 rounded-2xl flex items-center justify-center border border-blue-500/30">
+                            <i class="fa-solid fa-dragon text-blue-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-black uppercase text-xl italic text-white">Boro & Balrog</p>
+                            <p class="text-slate-500 text-xs font-semibold">Ganimet Drop Kaydı</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-700"></i>
+                </button>
+
+                <button onclick="nav('bifrost')" class="glass p-6 flex items-center justify-between hover:bg-slate-800/40 transition-all active:scale-95 border-r-4 border-purple-500">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-14 h-14 bg-purple-600/20 rounded-2xl flex items-center justify-center border border-purple-500/30">
+                            <i class="fa-solid fa-gem text-purple-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-black uppercase text-xl italic text-purple-400">Bifrost</p>
+                            <p class="text-slate-500 text-xs font-semibold">Fragment & Taş Kaydı</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-700"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="view-add" class="view hidden view-anim space-y-6">
+            <div class="glass p-6 space-y-6">
+                <div class="flex justify-between items-center">
+                    <h2 id="form-title" class="text-xl font-black uppercase italic tracking-tighter">Kayıt Ekranı</h2>
+                    <button onclick="nav('home')" class="text-slate-500"><i class="fa-solid fa-circle-xmark text-2xl"></i></button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="date" id="f-date" class="bg-slate-900 border border-slate-700 p-4 rounded-2xl text-sm font-bold outline-none text-white">
+                    <div class="bg-slate-800/50 p-4 rounded-2xl text-[11px] font-black uppercase flex items-center justify-center text-slate-400 border border-slate-700" id="type-label">MOD: -</div>
+                </div>
+
+                <div class="space-y-4">
+                    <label class="text-[10px] text-blue-400 font-black uppercase tracking-widest ml-1">1. Miktarları Girin</label>
+                    <div id="item-input-list" class="grid grid-cols-1 gap-2 max-h-60 overflow-y-auto pr-2"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <label class="text-[10px] text-blue-400 font-black uppercase tracking-widest ml-1">2. Ekibi İşaretle</label>
+                    <div id="pool-list" class="flex flex-wrap gap-2"></div>
+                    <div class="flex gap-2">
+                        <input type="text" id="nick-input" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-2xl outline-none text-sm" placeholder="Yeni Nick">
+                        <button onclick="saveNick()" class="bg-blue-600 px-6 rounded-2xl font-black italic">EKLE</button>
+                    </div>
+                </div>
+
+                <button onclick="saveFarmToDB()" class="w-full bg-blue-600 h-16 rounded-3xl font-black text-xl shadow-xl shadow-blue-900/40 mt-4 active:scale-95 transition-all uppercase italic">FARMI KAYDET</button>
+            </div>
+        </div>
+
+        <div id="view-market" class="view hidden view-anim space-y-6">
+            <h2 class="text-2xl font-black uppercase text-yellow-500 italic flex items-center gap-3">
+                <i class="fa-solid fa-coins"></i> Pazar Alanı
+            </h2>
+            <div id="market-container" class="space-y-4"></div>
+        </div>
+
+        <div id="view-history" class="view hidden view-anim space-y-6">
+            <h2 class="text-2xl font-black uppercase text-green-500 italic flex items-center gap-3">
+                <i class="fa-solid fa-box-archive"></i> Geçmiş Farmlar
+            </h2>
+            <div id="history-container" class="space-y-4"></div>
+        </div>
+
+    </main>
+
+    <nav class="nav-bar">
+        <button onclick="nav('home')" id="n-home" class="nav-item active"><i class="fa-solid fa-house-user"></i><span>Panel</span></button>
+        <button onclick="nav('market')" id="n-market" class="nav-item"><i class="fa-solid fa-coins"></i><span>Pazar</span></button>
+        <button onclick="nav('history')" id="n-history" class="nav-item"><i class="fa-solid fa-history"></i><span>Arşiv</span></button>
+    </nav>
+
+    <script>
+        const DROPS_BORO = ["Dragon Helmet", "Dragon Gauntlets", "Dragon Boot", "Dragon Pad", "Dragon Pauldron", "Mythril Helmet", "Mythril Gauntlets", "Mythril Boot", "Mythril Pad", "Mythril Pauldron"];
+        const DROPS_BIFROST = ["Pride", "Glutton", "Wrath", "Sloth", "Lust", "Envy", "Greed"];
+
+        let currentMode = "boro";
+        let selectedNicks = [];
+
+        window.onload = () => {
+            document.getElementById('f-date').valueAsDate = new Date();
+            updateTotalEarnings();
+            nav('home');
+        };
+
+        function nav(page) {
+            if(page === 'boro' || page === 'bifrost') {
+                currentMode = page;
+                initAddForm();
+                page = 'add';
+            }
+            document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+            document.getElementById('view-' + page).classList.remove('hidden');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if(document.getElementById('n-' + page)) document.getElementById('n-' + page).classList.add('active');
+            if(page === 'market') renderMarket();
+            if(page === 'history') renderHistory();
+            if(page === 'home') updateTotalEarnings();
+        }
+
+        function initAddForm() {
+            const list = document.getElementById('item-input-list');
+            const title = document.getElementById('form-title');
+            const label = document.getElementById('type-label');
+            const items = currentMode === 'bifrost' ? DROPS_BIFROST : DROPS_BORO;
+            
+            title.innerText = currentMode === 'bifrost' ? "Bifrost Taş Girişi" : "Boro & Balrog Girişi";
+            label.innerText = `MOD: ${currentMode.toUpperCase()}`;
+            
+            list.innerHTML = items.map(item => `
+                <div class="flex items-center justify-between bg-slate-900/40 p-3 rounded-xl border border-slate-800">
+                    <span class="text-xs font-bold uppercase text-slate-300">${item}</span>
+                    <input type="number" data-item="${item}" class="item-qty w-20 bg-black border border-slate-700 p-2 rounded-xl text-center text-sm font-black text-blue-400" placeholder="0">
+                </div>
+            `).join('');
+            
+            selectedNicks = [];
+            refreshNickPool();
+        }
+
+        function saveNick() {
+            const nick = document.getElementById('nick-input').value.trim();
+            if(!nick) return;
+            let db = JSON.parse(localStorage.getItem('vex_nicks_v4') || '[]');
+            if(!db.includes(nick)) db.push(nick);
+            localStorage.setItem('vex_nicks_v4', JSON.stringify(db));
+            document.getElementById('nick-input').value = "";
+            refreshNickPool();
+        }
+
+        function refreshNickPool() {
+            const nicks = JSON.parse(localStorage.getItem('vex_nicks_v4') || '[]');
+            document.getElementById('pool-list').innerHTML = nicks.map(n => `
+                <div class="nick-tag ${selectedNicks.includes(n) ? 'active' : ''}" onclick="toggleNickSelection('${n}')">
+                    <span>${n}</span>
+                    <i class="fa-solid fa-xmark text-[10px] opacity-40" onclick="deleteNickFromStorage(event, '${n}')"></i>
+                </div>
+            `).join('');
+        }
+
+        function toggleNickSelection(n) {
+            if(selectedNicks.includes(n)) selectedNicks = selectedNicks.filter(x => x !== n);
+            else selectedNicks.push(n);
+            refreshNickPool();
+        }
+
+        function deleteNickFromStorage(e, n) {
+            e.stopPropagation();
+            let nicks = JSON.parse(localStorage.getItem('vex_nicks_v4') || '[]');
+            nicks = nicks.filter(x => x !== n);
+            localStorage.setItem('vex_nicks_v4', JSON.stringify(nicks));
+            selectedNicks = selectedNicks.filter(x => x !== n);
+            refreshNickPool();
+        }
+
+        function saveFarmToDB() {
+            const qtyInputs = document.querySelectorAll('.item-qty');
+            let drops = [];
+            qtyInputs.forEach(input => {
+                const val = parseInt(input.value);
+                if(val > 0) drops.push({ item: input.dataset.item, qty: val, price: 0 });
+            });
+
+            if(drops.length === 0 || selectedNicks.length === 0) return alert("Hata: Eksik drop veya ekip seçimi!");
+
+            const farm = {
+                id: Date.now(),
+                date: document.getElementById('f-date').value,
+                type: currentMode,
+                drops: drops,
+                nicks: [...selectedNicks],
+                isSold: false
+            };
+
+            let db = JSON.parse(localStorage.getItem('vex_db_v4') || '[]');
+            db.unshift(farm);
+            localStorage.setItem('vex_db_v4', JSON.stringify(db));
+            alert("Farm Başarıyla Kaydedildi!");
+            nav('home');
+        }
+
+        function renderMarket() {
+            const db = JSON.parse(localStorage.getItem('vex_db_v4') || '[]').filter(f => !f.isSold);
+            const container = document.getElementById('market-container');
+            if(db.length === 0) { container.innerHTML = `<p class="text-center text-slate-600 py-10 font-bold uppercase text-[10px] tracking-widest">Pazarda ürün yok</p>`; return; }
+
+            container.innerHTML = db.map(f => `
+                <div class="glass p-6 border-l-4 ${f.type === 'bifrost' ? 'border-purple-500' : 'border-blue-500'} animate__animated animate__fadeIn">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-black text-xs uppercase text-slate-400 italic">${f.date}</span>
+                        <span class="type-badge ${f.type === 'bifrost' ? 'bg-purple-600/20 text-purple-400 border border-purple-500/30' : 'bg-blue-600/20 text-blue-400 border border-blue-500/30'}">${f.type.toUpperCase()}</span>
+                    </div>
+                    <div class="space-y-3">
+                        ${f.drops.map((d, i) => `
+                            <div class="flex items-center gap-3">
+                                <span class="text-[11px] font-black text-white w-1/2 uppercase leading-tight">${d.qty}x ${d.item}</span>
+                                <input type="number" onchange="updatePriceValue(${f.id}, ${i}, this.value)" class="w-1/2 bg-slate-900 border border-slate-700 p-2 rounded-xl text-green-400 font-bold text-sm outline-none" placeholder="Fiyat M">
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button onclick="finishSaleAction(${f.id})" class="w-full ${f.type === 'bifrost' ? 'bg-purple-600' : 'bg-blue-600'} p-4 rounded-2xl font-black mt-5 uppercase text-xs shadow-lg active:scale-95 transition-all">SATIŞI TAMAMLA</button>
+                </div>
+            `).join('');
+        }
+
+        function updatePriceValue(fid, didx, val) {
+            let db = JSON.parse(localStorage.getItem('vex_db_v4') || '[]');
+            db.find(f => f.id === fid).drops[didx].price = parseFloat(val) || 0;
+            localStorage.setItem('vex_db_v4', JSON.stringify(db));
+        }
+
+        function finishSaleAction(id) {
+            let db = JSON.parse(localStorage.getItem('vex_db_v4') || '[]');
+            db.find(f => f.id === id).isSold = true;
+            localStorage.setItem('vex_db_v4', JSON.stringify(db));
+            renderMarket();
+            updateTotalEarnings();
+        }
+
+        function renderHistory() {
+            const db = JSON.parse(localStorage.getItem('vex_db_v4') || '[]').filter(f => f.isSold);
+            const container = document.getElementById('history-container');
+            container.innerHTML = db.map(f => {
+                const total = f.drops.reduce((sum, d) => sum + d.price, 0);
+                const share = (total / f.nicks.length).toFixed(2);
+                const summary = f.drops.map(d => `${d.qty}x ${d.item}`).join(', ');
+                return `
+                <div class="glass p-5 ${f.type === 'bifrost' ? 'farm-card-bifrost' : 'farm-card-boro'} animate__animated animate__fadeInUp">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <span class="type-badge ${f.type === 'bifrost' ? 'bg-purple-600/20 text-purple-400 border border-purple-500/30' : 'bg-blue-600/20 text-blue-400 border border-blue-500/30'}">${f.type.toUpperCase()}</span>
+                            <span class="text-[10px] text-slate-500 ml-2 font-bold">${f.date}</span>
+                        </div>
+                        <span class="text-green-500 font-black italic text-lg">${total} M</span>
+                    </div>
+                    <p class="text-[9px] text-slate-400 uppercase font-black mb-4">${summary}</p>
+                    <div class="bg-black/30 p-4 rounded-2xl flex justify-between items-center border border-white/5">
+                        <span class="text-[10px] uppercase font-black text-slate-500">${f.nicks.length} SAVAŞÇI PAYI:</span>
+                        <span class="text-blue-400 text-2xl font-black italic tracking-tighter">${share} M</span>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-[9px] text-slate-600 uppercase font-bold italic truncate w-3/4">Ekip: ${f.nicks.join(', ')}</span>
+                        <button onclick="deleteEntry(${f.id})" class="text-[10px] text-red-900 font-black hover:text-red-600"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function deleteEntry(id) {
+            if(!confirm("Kaydı tamamen silmek istediğine emin misin?")) return;
+            let db = JSON.parse(localStorage.getItem('vex_db_v4') || '[]');
+            db = db.filter(f => f.id !== id);
+            localStorage.setItem('vex_db_v4', JSON.stringify(db));
+            renderHistory();
+            updateTotalEarnings();
+        }
+
+        function updateTotalEarnings() {
+            const db = JSON.parse(localStorage.getItem('vex_db_v4') || '[]');
+            const total = db.filter(f => f.isSold).reduce((sum, f) => sum + f.drops.reduce((ds, d) => ds + d.price, 0), 0);
+            document.getElementById('total-earnings').innerHTML = `${total}<span class="text-blue-500 text-3xl ml-2 font-black italic">M</span>`;
+        }
+    </script>
+</body>
+</html>
